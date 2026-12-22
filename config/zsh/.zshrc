@@ -120,3 +120,6 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 
 #source /home/vladko/.config/broot/launcher/bash/br
+
+# opencode
+export PATH=/home/vladko/.opencode/bin:$PATH

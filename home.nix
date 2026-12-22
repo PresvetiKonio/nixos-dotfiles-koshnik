@@ -2,6 +2,8 @@
   config,
   pkgs,
   lazyvim,
+  lib,
+  inputs,
   ...
 }:
 
@@ -24,7 +26,7 @@ in
     ./modules/pywalfox.nix
     lazyvim.homeManagerModules.default
   ];
-
+  home.file."${config.gtk.gtk2.configLocation}".force = lib.mkForce true;
   programs.lazyvim = {
     enable = true;
 
@@ -231,14 +233,21 @@ in
 
     librewolf-bin
     firefox
-    qutebrowser
-    brave-origin
+    #qutebrowser
+    #brave-origin
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.brave-origin
+
+    cargo
 
     pywalfox-native
 
     spotify
     playerctl
+    vscodium
 
+    jellyfin-desktop
+
+    ntfs3g
     vesktop
 
     moonlight-qt

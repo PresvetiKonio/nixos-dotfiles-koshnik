@@ -7,6 +7,7 @@
 
 {
   imports = [
+    #    ./pywal16-fix.nix
     ./hardware-configuration.nix
   ];
 
@@ -73,9 +74,15 @@
     }
   ];
   boot.resumeDevice = "/dev/nvme0n1p3";
-  systemd.sleep.settings.Sleep = {
-
-    hibernateDelaySec = "1h";
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main.capslock = "esc";
+    };
+  };
+  services.logind.settings.Login = {
+    HibernateDelaySec = "1h";
   };
 
   # Enable sound.
@@ -113,6 +120,12 @@
   services.xserver.videoDrivers = [ "amdgpu" ];
   services.xserver.enable = true;
   #services.displayManager.sddm.enable = true;
+  #
+  services.usbmuxd.enable = true;
+  programs.net-merge.enable = true;
+  programs.net-merge.autostart = true;
+
+  networking.firewall.checkReversePath = "loose";
 
   hardware.graphics = {
     enable = true;
@@ -138,6 +151,8 @@
   };
 
   programs.zsh.enable = true;
+  programs.nix-ld.enable = true;
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 49374 ];
   programs.zsh.promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
 
   programs.steam = {
@@ -161,6 +176,9 @@
 
     gnome-themes-extra
     papirus-icon-theme
+
+    libimobiledevice
+    ifuse
   ];
 
   fonts.packages = with pkgs; [

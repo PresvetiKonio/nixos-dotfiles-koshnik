@@ -118,7 +118,7 @@ bindsym $mod+i exec steam -silent -applaunch 250900
 input * {
     xkb_layout us,bg
     xkb_variant ,phonetic
-    xkb_options grp:alt_shift_toggle,caps:escape
+    xkb_options grp:alt_shift_toggle
 }
 input type:touchpad {
     tap enabled
